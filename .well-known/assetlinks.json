@@ -1,0 +1,14 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "app.nomo.study",
+      "sha256_cert_fingerprints": [
+        "61:2A:81:42:47:26:D2:93:B0:FD:52:38:47:31:4D:6D:12:40:55:90:C7:34:FA:D4:D2:3D:02:24:7E:53:40:6D"
+      ]
+    }
+  }
+]

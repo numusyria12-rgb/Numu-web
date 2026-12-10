@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نمو Study · دعوة</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1A3F">
+<link rel="icon" href="/assets/edu/app-icon-192.png">
+<style>
+  @font-face{font-family:"IBM Plex Sans Arabic";src:url(/assets/fonts/plex-arabic-Regular.woff2) format("woff2");font-weight:400;font-display:swap}
+  @font-face{font-family:"IBM Plex Sans Arabic";src:url(/assets/fonts/plex-arabic-Bold.woff2) format("woff2");font-weight:700;font-display:swap}
+  :root { --navy:#0B1A3F; --mint:#52D9B4; --cream:#FAF6EE; --ink:#16284A; --sub:#5b6478; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"IBM Plex Sans Arabic", system-ui, sans-serif; background:var(--cream); color:var(--ink); min-height:100vh; display:flex; align-items:center; justify-content:center; padding:24px; }
+  .card { background:#fff; border-radius:24px; max-width:420px; width:100%; padding:28px 22px; box-shadow:0 8px 30px rgba(11,26,63,.08); text-align:center; }
+  .logo { width:76px; height:76px; border-radius:20px; display:block; margin:0 auto 14px; }
+  h1 { font-size:24px; margin:0 0 8px; line-height:1.5; }
+  p { color:var(--sub); line-height:1.7; margin:0 0 18px; }
+  .code { font:700 26px/1 ui-monospace, monospace; letter-spacing:5px; direction:ltr; background:var(--cream); border-radius:14px; padding:14px; margin:0 0 18px; }
+  a.btn, button.btn { display:flex; align-items:center; justify-content:center; width:100%; min-height:52px; border:0; border-radius:16px; font:700 17px "IBM Plex Sans Arabic", system-ui, sans-serif; text-decoration:none; padding:14px; margin-bottom:10px; cursor:pointer; }
+  .primary { background:var(--navy); color:#fff; }
+  .mint { background:var(--mint); color:var(--navy); }
+  .btn:focus-visible { outline:3px solid #E6A645; outline-offset:3px; }
+  .steps { text-align:right; font-size:14px; color:var(--sub); background:var(--cream); border-radius:14px; padding:12px 16px 12px 16px; padding-right:32px; margin-top:8px; }
+  .steps li { margin:4px 0; }
+  small { color:var(--sub); display:block; margin-top:12px; }
+</style>
+</head>
+<body>
+<main class="card">
+  <img class="logo" src="/assets/edu/app-icon-192.png" alt="نمو Study" width="76" height="76">
+  <h1 id="title">صاحبك عزمك على نمو</h1>
+  <p id="sub">تطبيق دراسة لطلاب التاسع، فيه الشرح والأسئلة ومجموعات دراسة.</p>
+  <div class="code" id="code" hidden></div>
+  <a class="btn primary" id="open" href="#">عندي التطبيق، افتحه</a>
+  <button class="btn mint" id="get" type="button">ما عندي التطبيق، نزّله</button>
+  <ol class="steps" id="steps" hidden>
+    <li>نزّل ملف نمو وثبّته (إذا سألك الجوال، اسمح بتثبيت التطبيقات من هالمصدر).</li>
+    <li>افتح نمو أول مرة: رح يفتحلك الدعوة لحاله.</li>
+    <li>إذا ما فتحها، ارجع لهالصفحة واكبس «عندي التطبيق، افتحه».</li>
+  </ol>
+  <small>نمو ما بيطلب منك أي معلومات لتشوف الدعوة.</small>
+</main>
+<script>
+  // رابط التحميل الثابت: numu.sy/app يحوّل لآخر نسخة من التطبيق، ويتغيّر من ملف app/index.html فقط.
+  var APK_URL = '/app/';
+
+  // الروابط numu.sy/g/CODE و/c/ID و/l/ID تصل هنا عبر 404.html على شكل /invite/?k=g&id=CODE
+  var q = new URLSearchParams(location.search);
+  var kind = q.get('k'), id = q.get('id') || '';
+  if (!kind) {
+    var m = location.pathname.match(/\/([gcl])\/([A-Za-z0-9_-]{1,60})/);
+    if (m) { kind = m[1]; id = m[2]; }
+  }
+  if (!/^[gcl]$/.test(kind || '') || !/^[A-Za-z0-9_-]{1,60}$/.test(id)) { kind = null; id = ''; }
+
+  var T = {
+    g: ['صاحبك عزمك على مجموعة دراسة 📚', 'بتحطوا هدف للأسبوع، وبتعملوا جلسات تركيز سوا، وبتشجعوا بعض.'],
+    c: ['صاحبك تحدّاك! 🏆', 'جاوب نفس الأسئلة وشوف مين فيكن فاهم أكتر. ما بدها اشتراك.'],
+    l: ['صاحبك بعتلك درس من نمو', 'افتحه بالتطبيق: شرح فقرة فقرة، فيديو، وأسئلة.']
+  };
+  if (kind) {
+    document.getElementById('title').textContent = T[kind][0];
+    document.getElementById('sub').textContent = T[kind][1];
+    if (kind === 'g') { var c = document.getElementById('code'); c.textContent = id.toUpperCase(); c.hidden = false; }
+  }
+  document.getElementById('open').href = kind ? 'nomostudy://' + kind + '/' + id : 'nomostudy://';
+  document.getElementById('get').onclick = function () {
+    // منحط الرابط بالحافظة: أول ما ينفتح التطبيق بيلقطه وبيفتح الدعوة لحاله
+    var full = 'https://numu.sy' + (kind ? '/' + kind + '/' + id : '');
+    try { navigator.clipboard && navigator.clipboard.writeText(full); } catch (e) {}
+    document.getElementById('steps').hidden = false;
+    setTimeout(function () { location.href = APK_URL; }, 150);
+  };
+</script>
+</body>
+</html>

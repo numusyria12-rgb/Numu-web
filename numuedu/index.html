@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>نُمُو التعليمية | افهم الدرس مرة واحدة وراجعه في دقائق</title>
-<meta name="description" content="في كل درس من نُمُو التعليمية فيديو قصير يشرح بالرسوم، ومعه بطاقة ملخص وخريطة ذهنية وأسئلة تدريبية تعرف بها نتيجتك. اطلب دروسك على واتساب.">
+<meta name="description" content="نمو Study: تطبيق دراسة لطلاب الصف التاسع في سوريا. شرح بالفيديو والرسوم، وبطاقات ملخص، وأسئلة تدريبية بنتيجة فورية. حمّل التطبيق وابدأ بأول درس مجاناً.">
 <link rel="canonical" href="https://numu.sy/numuedu/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="نُمُو">
@@ -43,6 +43,52 @@ a{color:inherit}
 .btn-ghost{color:var(--white);border:1.5px solid rgba(255,255,255,.28)}
 .btn-ghost:hover{border-color:var(--teal);color:var(--teal)}
 .btn svg{flex:none}
+.btn-app{background:var(--teal);color:var(--navy);box-shadow:0 10px 30px -12px rgba(85,219,182,.7);padding-inline:18px 24px}
+.btn-app:hover{background:var(--teal-2)}
+.btn-app img{width:34px;height:34px;border-radius:9px;flex:none}
+.btn-app .t{display:flex;flex-direction:column;line-height:1.25;text-align:right}
+.btn-app .t small{font-weight:600;font-size:.75rem;opacity:.75}
+.btn-line{color:var(--white);border:1.5px solid rgba(255,255,255,.28)}
+.btn-line:hover{border-color:var(--teal);color:var(--teal)}
+.btn-dark{background:var(--navy);color:var(--white)}
+.btn-dark:hover{background:var(--navy-3)}
+.trust{display:flex;flex-wrap:wrap;gap:8px 18px;margin:18px 0 0;padding:0;list-style:none;font-size:.875rem;color:#A9B6D0}
+.trust li{display:flex;align-items:center;gap:6px}
+.trust li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal)}
+.hint{margin:10px 0 0;font-size:.8125rem;color:#8E9BB8}
+.send-phone{display:none}
+.not-android .send-phone{display:inline-flex}
+.send-phone{align-items:center;gap:6px;font-size:.875rem;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:10px}
+.light .send-phone{color:var(--teal-ink)}
+
+/* شريط دعوة داخل الصفحة */
+.band{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;background:var(--navy);color:var(--white);border-radius:22px;padding:22px 26px}
+.band p{margin:0;font-weight:700;font-size:1.125rem}
+.band p small{display:block;font-weight:400;font-size:.875rem;color:var(--mist)}
+
+/* داخل التطبيق */
+.app-sec{background:linear-gradient(180deg,var(--paper),#EAF8F3)}
+.app-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:48px;align-items:center}
+.app-card{background:var(--navy);color:var(--white);border-radius:28px;padding:34px 28px;text-align:center;box-shadow:0 30px 60px -30px rgba(9,25,61,.6)}
+.app-card .icon{width:112px;height:112px;border-radius:28px;margin:0 auto 16px}
+.app-card h3{margin:0 0 4px;font-size:1.5rem}
+.app-card p{margin:0 0 22px;color:var(--mist)}
+.app-card .btn{width:100%}
+.app-card .ios{margin:14px 0 0;font-size:.8125rem;color:#8E9BB8}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0;padding:0;list-style:none}
+.feat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:12px;align-items:flex-start}
+.feat span{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:11px;background:#E3F8F1;color:var(--teal-ink)}
+.feat b{display:block;font-size:1rem;margin-bottom:2px}
+.feat p{margin:0;color:var(--stone);font-size:.875rem;line-height:1.7}
+
+/* خطوات التثبيت */
+.install{list-style:none;counter-reset:i;margin:0 0 18px;padding:0;display:grid;gap:8px}
+.install li{counter-increment:i;display:flex;gap:10px;align-items:flex-start;color:var(--stone)}
+.install li::before{content:counter(i);flex:none;display:grid;place-items:center;width:24px;height:24px;margin-top:3px;border-radius:50%;background:var(--navy);color:var(--teal);font-size:.8125rem;font-weight:700}
+.final-actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.sticky .row{display:flex;gap:10px}
+.sticky .row .btn-app{flex:1;min-height:50px}
+.sticky .row .wa-mini{flex:none;width:50px;min-height:50px;padding:0;border-radius:14px;background:rgba(255,255,255,.1);color:var(--teal)}
 
 .top{position:absolute;inset:0 0 auto;z-index:5}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:72px}
@@ -125,7 +171,7 @@ h2{margin:0 0 12px;font-size:clamp(1.625rem,3vw,2.25rem);line-height:1.4}
 
 .final{padding-top:0}
 .final-box{background:radial-gradient(90% 120% at 10% 100%,#123468 0%,var(--navy) 65%);color:var(--white);border-radius:28px;padding:56px 32px;text-align:center}
-.final-box img{width:84px;height:84px;border-radius:18px;margin:0 auto 18px}
+.final-box > img{width:84px;height:84px;border-radius:18px;margin:0 auto 18px}
 .final-box h2{color:var(--white)}
 .final-box p{margin:0 auto 28px;color:var(--mist);max-width:34rem;font-size:1.0625rem}
 
@@ -141,6 +187,8 @@ footer a{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.js .rv{opacity:1;transform:none;transition:none}.sample img,.btn,.sticky{transition:none}}
 
 @media (max-width:960px){
+  .app-grid{grid-template-columns:1fr;gap:32px}
+  .app-card{max-width:420px;margin:0 auto;width:100%}
   .steps{grid-template-columns:1fr 1fr}
   .step:not(:last-child)::after{display:none}
   .samples{grid-template-columns:1fr 1fr}
@@ -153,7 +201,10 @@ footer a{color:var(--ink)}
   .hero .sub{font-size:1.0625rem}
   .cta-row .btn{flex:1 1 100%}
   .phone{width:min(230px,64vw)}
-  .pains,.who{grid-template-columns:1fr}
+  .pains,.who,.feats{grid-template-columns:1fr}
+  .band{padding:20px;text-align:center;justify-content:center}
+  .band .btn{width:100%}
+  .final-actions .btn{flex:1 1 100%}
   .samples{grid-template-columns:1fr}
   .sample .frame{height:360px}
   .brand-name{display:none}
@@ -182,15 +233,20 @@ footer a{color:var(--ink)}
       <div>
         <span class="eyebrow">نُمُو التعليمية</span>
         <h1>افهم الدرس <em>مرة واحدة</em>،<br>وراجعه في دقائق</h1>
-        <p class="sub">في كل درس فيديو قصير يشرح الفكرة بالرسوم خطوة بخطوة، ومعه بطاقة ملخص وخريطة ذهنية وأسئلة تدريبية. كل ما تحتاجه للفهم والمراجعة في مكان واحد.</p>
+        <p class="sub">شرح بالفيديو والرسوم خطوة بخطوة، وبطاقات ملخص، وأسئلة تدريبية بنتيجة فورية، وكلها في تطبيق واحد على جوالك: <b style="color:#fff">نمو Study</b> لطلاب الصف التاسع.</p>
         <div class="cta-row">
-          <a class="btn btn-wa" href="https://wa.me/963951451275?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%88%D8%B3%20%D9%86%D9%8F%D9%85%D9%8F%D9%88%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9.%0A%D8%B5%D9%81%D9%91%D9%8A%3A%20%0A%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20" rel="noopener" data-wa="hero">
-            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-            اطلب دروسك على واتساب
+          <a class="btn btn-app" href="/app/" data-app="hero">
+            <img src="/assets/edu/app-icon-192.png" alt="" width="34" height="34">
+            <span class="t">حمّل تطبيق نمو Study<small>ابدأ مجاناً · تطبيق أندرويد</small></span>
           </a>
-          <a class="btn btn-ghost" href="#samples">شاهد عيّنة حقيقية</a>
+          <a class="btn btn-line" href="#samples">شاهد عيّنة حقيقية</a>
         </div>
-        <p class="note">اكتب لنا صفّك والمادة التي تحتاجها، ونرسل لك ما يناسبك.</p>
+        <ul class="trust" aria-label="مزايا البدء">
+          <li>أول درس من كل مادة مجاناً</li>
+          <li>تجربه كضيف بلا حساب</li>
+          <li>نسخة الآيفون قريباً</li>
+        </ul>
+        <a class="send-phone" href="https://wa.me/?text=%D8%AD%D9%85%D9%91%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D9%85%D9%88%20Study%3A%20https%3A%2F%2Fnumu.sy%2Fapp" rel="noopener" data-app="send-hero">أنت على الكمبيوتر؟ أرسل رابط التحميل إلى جوالك على واتساب</a>
       </div>
       <div class="phone">
         <video src="/assets/edu/lesson-loop.mp4" poster="/assets/edu/lesson-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="مقطع من فيديو درس الهيكل العظمي"></video>
@@ -211,7 +267,7 @@ footer a{color:var(--ink)}
         <div class="pain rv"><span class="x" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><p>ليلة الامتحان، الكتاب كله أمامك ولا تعرف من أين تبدأ.</p></div>
         <div class="pain rv"><span class="x" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><p>تظن أنك فهمت، ثم تفاجئك الأسئلة في الامتحان.</p></div>
       </div>
-      <p class="bridge rv">لذلك بنينا كل درس على <span>أربع خطوات</span> تعالج هذه المشكلات الثلاث.</p>
+      <p class="bridge rv">لذلك بنينا دروسنا على <span>أربع خطوات</span> تعالج هذه المشكلات الثلاث.</p>
     </div>
   </section>
 
@@ -228,6 +284,13 @@ footer a{color:var(--ink)}
         <li class="step rv"><span class="n">3</span><span class="verb">اربط</span><h3>خريطة ذهنية</h3><p>أفكار الدرس مرتبطة ببعضها في صورة واحدة، فتتذكر الكل لا الأجزاء.</p></li>
         <li class="step rv"><span class="n">4</span><span class="verb">اختبر</span><h3>أسئلة تدريبية</h3><p>تجيب على الأسئلة وترى نتيجتك مباشرة، فتعرف ما الذي تحتاج إلى مراجعته.</p></li>
       </ol>
+      <div class="band rv">
+        <p>جرّب الخطوات الأربع بنفسك على أول درس، مجاناً<small>نزّل التطبيق وادخل كضيف، بلا حساب وبلا اشتراك.</small></p>
+        <a class="btn btn-app" href="/app/" data-app="steps">
+          <img src="/assets/edu/app-icon-192.png" alt="" width="34" height="34">
+          <span class="t">جرّب أول درس مجاناً<small>تطبيق أندرويد</small></span>
+        </a>
+      </div>
     </div>
   </section>
 
@@ -259,6 +322,50 @@ footer a{color:var(--ink)}
         </figure>
       </div>
       <p class="proof-note">والمقطع في أعلى الصفحة من فيديو الدرس نفسه.</p>
+      <div class="center rv" style="margin-top:28px">
+        <a class="btn btn-app" href="/app/" data-app="samples">
+          <img src="/assets/edu/app-icon-192.png" alt="" width="34" height="34">
+          <span class="t">شاهد الدرس كاملاً في التطبيق<small>مجاناً · تطبيق أندرويد</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="app-sec" id="app" aria-labelledby="inapp">
+    <div class="wrap">
+      <div class="center rv">
+        <span class="kicker">داخل التطبيق</span>
+        <h2 id="inapp">أكثر من دروس: رفيق دراسة معك كل يوم</h2>
+        <p class="lead">نمو Study لا يكتفي بالشرح. ينظّم دراستك، ويذكّرك بها، ويعيد عليك أخطاءك حتى تتقنها.</p>
+      </div>
+      <div class="app-grid">
+        <div class="app-card rv">
+          <img class="icon" src="/assets/edu/app-icon-512.png" alt="أيقونة تطبيق نمو Study" width="112" height="112" loading="lazy">
+          <h3>نمو Study</h3>
+          <p>تطبيق دراسة لطلاب الصف التاسع في سوريا</p>
+          <ol class="install" style="text-align:right">
+            <li style="color:#C3CEE3">اضغط الزر ونزّل الملف.</li>
+            <li style="color:#C3CEE3">افتحه، وإن طلب الجوال فعّل «التثبيت من مصادر غير معروفة».</li>
+            <li style="color:#C3CEE3">ادخل كضيف وابدأ بأول درس مجاناً.</li>
+          </ol>
+          <a class="btn btn-app" href="/app/" data-app="app-card">
+            <img src="/assets/edu/app-icon-192.png" alt="" width="34" height="34">
+            <span class="t">حمّل التطبيق الآن<small>أندرويد · مجاناً للبدء</small></span>
+          </a>
+          <a class="send-phone" href="https://wa.me/?text=%D8%AD%D9%85%D9%91%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D9%85%D9%88%20Study%3A%20https%3A%2F%2Fnumu.sy%2Fapp" rel="noopener" data-app="send-card">أرسل الرابط إلى جوالك</a>
+          <p class="ios">نسخة الآيفون قريباً</p>
+        </div>
+        <ul class="feats">
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></span><div><b>اختبارات وامتحان تجريبي</b><p>أسئلة اختيار وأسئلة كتابية بأسلوب الامتحان، مع التصحيح.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></span><div><b>مراجعة الأخطاء</b><p>يعيد عليك الأسئلة التي أخطأت فيها على فترات، حتى تثبت.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></span><div><b>خطة دراسة وعدّاد للامتحان</b><p>هدف يومي وسلسلة أيام متتالية تبقيك على المسار.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M17 11l2 2 4-4"/></svg></span><div><b>مجموعات دراسة وتحدّي صديق</b><p>ادرس مع أصدقائك، أو أرسل لصديقك تحدّياً برابط.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span><div><b>تنزيل الفيديو للمشاهدة بلا إنترنت</b><p>ووضع توفير البيانات، ويكمل الفيديو من حيث توقفت.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg></span><div><b>تذكير يومي بالدراسة</b><p>ومنبّه لأوقات الصلاة، وسؤال جديد كل يوم.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><div><b>بطاقات وورقة قوانين</b><p>بطاقات للحفظ السريع، وكل قوانين المادة في ورقة واحدة.</p></div></li>
+          <li class="feat rv"><span aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg></span><div><b>متابعة ولي الأمر</b><p>يتابع ولي الأمر تقدّم ابنه، بموافقة الطالب.</p></div></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -283,17 +390,28 @@ footer a{color:var(--ink)}
             <li>طريقة مراجعة مرتّبة يستطيع ابنك أن يتبعها وحده.</li>
             <li>نتيجة الأسئلة التدريبية تُظهر لكما مستوى الفهم بوضوح.</li>
             <li>محتوى منظّم على الجوال، يعود إليه ابنك متى احتاج.</li>
+            <li>تتابع تقدّمه من التطبيق، بموافقته.</li>
           </ul>
         </div>
+      </div>
+      <div class="center rv light" style="margin-top:28px">
+        <a class="btn btn-dark" href="/app/" data-app="parents">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+          نزّل التطبيق على جوال ابنك
+        </a>
+        <br><a class="send-phone" href="https://wa.me/?text=%D8%AD%D9%85%D9%91%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D9%85%D9%88%20Study%3A%20https%3A%2F%2Fnumu.sy%2Fapp" rel="noopener" data-app="send-parents">أرسل رابط التحميل لابنك على واتساب</a>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="faq" style="padding-top:0">
     <div class="wrap">
-      <div class="center rv"><h2 id="faq">أسئلة قبل أن تراسلنا</h2></div>
+      <div class="center rv"><h2 id="faq">أسئلة شائعة</h2></div>
       <div class="faq">
-        <details class="rv"><summary>كيف أحصل على الدروس؟</summary><p>راسلنا على واتساب، واكتب صفّك والمادة التي تحتاجها، ونرسل لك ما يناسبك وطريقة الاشتراك.</p></details>
+        <details class="rv"><summary>كيف أحصل على الدروس؟</summary><p>نزّل تطبيق نمو Study من <a href="/app/" data-app="faq">numu.sy/app</a>، وادخل كضيف، وابدأ بأول درس من أي مادة مجاناً. وإن احتجت مساعدة، راسلنا على واتساب.</p></details>
+        <details class="rv"><summary>هل التطبيق مجاني؟</summary><p>التحميل مجاني، والدخول كضيف مجاني، وأول درس من كل مادة مجاني. باقي الدروس باشتراك يمكن دفعه عبر سيريتل كاش أو MTN كاش أو التحويل أو بطاقة كود.</p></details>
+        <details class="rv"><summary>كيف أثبّت التطبيق على أندرويد؟</summary><p>اضغط زر التحميل ونزّل الملف، ثم افتحه. إن ظهرت رسالة تمنع التثبيت، فعّل «التثبيت من مصادر غير معروفة» للمتصفح من الإعدادات، ثم افتح الملف من جديد.</p></details>
+        <details class="rv"><summary>هل يوجد نسخة للآيفون؟</summary><p>ليس بعد، نسخة الآيفون قريباً. التطبيق متوفر الآن على أندرويد.</p></details>
         <details class="rv"><summary>هل الأسئلة التدريبية تفاعلية؟</summary><p>نعم. تجيب على الأسئلة من جوالك وتظهر لك نتيجتك مباشرة، فتعرف ما فهمته وما تحتاج إلى مراجعته.</p></details>
         <details class="rv"><summary>هل تكفي للمراجعة قبل الامتحان؟</summary><p>بطاقة الملخص والخريطة الذهنية مصمّمتان للمراجعة السريعة، والأسئلة التدريبية تكشف لك ما بقي عليك قبل الامتحان.</p></details>
         <details class="rv"><summary>مادتي أو صفّي غير موجود، ماذا أفعل؟</summary><p>أخبرنا على واتساب بالمادة والصف. نعمل على إضافة دروس جديدة، وطلبك يساعدنا على ترتيب الأولويات.</p></details>
@@ -306,11 +424,19 @@ footer a{color:var(--ink)}
       <div class="final-box rv">
         <img src="/assets/logo/numu-edu-logo-192.jpg" alt="" width="84" height="84">
         <h2 id="go">جرّب درساً واحداً، وسترى الفرق بنفسك</h2>
-        <p>رسالة واحدة على واتساب تكفي. اكتب صفّك والمادة، ونكمل معك من هناك.</p>
-        <a class="btn btn-wa" href="https://wa.me/963951451275?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%88%D8%B3%20%D9%86%D9%8F%D9%85%D9%8F%D9%88%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9.%0A%D8%B5%D9%81%D9%91%D9%8A%3A%20%0A%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20" rel="noopener" data-wa="final">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
-          اطلب دروسك على واتساب
-        </a>
+        <p>نزّل نمو Study الآن وابدأ بأول درس مجاناً، بلا حساب وبلا اشتراك. وإن كان عندك سؤال، نحن على واتساب.</p>
+        <div class="final-actions">
+          <a class="btn btn-app" href="/app/" data-app="final">
+            <img src="/assets/edu/app-icon-192.png" alt="" width="34" height="34">
+            <span class="t">حمّل تطبيق نمو Study<small>ابدأ مجاناً · أندرويد</small></span>
+          </a>
+          <a class="btn btn-line" href="https://wa.me/963951451275?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%88%D8%B3%20%D9%86%D9%8F%D9%85%D9%8F%D9%88%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9.%0A%D8%B5%D9%81%D9%91%D9%8A%3A%20%0A%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20" rel="noopener" data-wa="final">
+            <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+            اسألنا على واتساب
+          </a>
+        </div>
+        <p class="hint" style="margin-top:14px">تطبيق أندرويد خارج متجر Google Play. إن طلب الجوال، فعّل «التثبيت من مصادر غير معروفة». نسخة الآيفون قريباً.</p>
+        <a class="send-phone" href="https://wa.me/?text=%D8%AD%D9%85%D9%91%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D9%85%D9%88%20Study%3A%20https%3A%2F%2Fnumu.sy%2Fapp" rel="noopener" data-app="send-final">أرسل رابط التحميل إلى جوالك</a>
       </div>
     </div>
   </section>
@@ -321,7 +447,13 @@ footer a{color:var(--ink)}
 </footer>
 
 <div class="sticky" aria-hidden="true">
-  <a class="btn btn-wa" href="https://wa.me/963951451275?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%88%D8%B3%20%D9%86%D9%8F%D9%85%D9%8F%D9%88%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9.%0A%D8%B5%D9%81%D9%91%D9%8A%3A%20%0A%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20" rel="noopener" tabindex="-1" data-wa="sticky">اطلب دروسك على واتساب</a>
+  <div class="row">
+    <a class="btn btn-app" href="/app/" tabindex="-1" data-app="sticky">
+      <img src="/assets/edu/app-icon-192.png" alt="" width="30" height="30">
+      <span class="t">حمّل التطبيق مجاناً<small>أندرويد</small></span>
+    </a>
+    <a class="btn wa-mini" href="https://wa.me/963951451275?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AF%D8%B1%D9%88%D8%B3%20%D9%86%D9%8F%D9%85%D9%8F%D9%88%20%D8%A7%D9%84%D8%AA%D8%B9%D9%84%D9%8A%D9%85%D9%8A%D8%A9.%0A%D8%B5%D9%81%D9%91%D9%8A%3A%20%0A%D8%A7%D9%84%D9%85%D8%A7%D8%AF%D8%A9%3A%20" rel="noopener" tabindex="-1" data-wa="sticky" aria-label="راسلنا على واتساب"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
+  </div>
 </div>
 
 <script>
@@ -337,6 +469,16 @@ footer a{color:var(--ink)}
       if (typeof gtag === "function") gtag("event", "edu_whatsapp", { position: a.getAttribute("data-wa") });
     });
   });
+
+  // قياس نقرات تحميل التطبيق حسب موضع الزر.
+  document.querySelectorAll("[data-app]").forEach(function (a) {
+    a.addEventListener("click", function () {
+      if (typeof gtag === "function") gtag("event", "edu_app_download", { position: a.getAttribute("data-app") });
+    });
+  });
+
+  // الزائر على كمبيوتر أو آيفون: نعرض له خيار إرسال رابط التحميل إلى جواله.
+  if (!/Android/i.test(navigator.userAgent)) document.documentElement.classList.add("not-android");
 
   // ظهور الأقسام عند الوصول إليها.
   var items = document.querySelectorAll(".rv");
@@ -362,7 +504,7 @@ footer a{color:var(--ink)}
       state = on;
       sticky.classList.toggle("on", on);
       sticky.setAttribute("aria-hidden", on ? "false" : "true");
-      link.tabIndex = on ? 0 : -1;
+      sticky.querySelectorAll("a").forEach(function (l) { l.tabIndex = on ? 0 : -1; });
     };
     window.addEventListener("scroll", sync, { passive: true });
     window.addEventListener("resize", sync);
